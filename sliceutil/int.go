@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-func Frequencies(s []int) map[int]int {
+func FrequenciesInt(s []int) map[int]int {
 	m := make(map[int]int)
 	for _, v := range s {
 		m[v]++

@@ -8,7 +8,7 @@ import (
 
 func Part1(in string) int {
 	list := input.IntList(in)
-	freqs := sliceutil.Frequencies(list)
+	freqs := sliceutil.FrequenciesInt(list)
 	unique := sliceutil.Unique(list)
 	slices.SortFunc(unique, func(a, b int) int {
 		return freqs[b] - freqs[a]
@@ -20,7 +20,7 @@ func Part1(in string) int {
 
 func Part2(in string) int {
 	list := input.IntList(in)
-	freqs := sliceutil.Frequencies(list)
+	freqs := sliceutil.FrequenciesInt(list)
 	unique := sliceutil.Unique(list)
 	slices.SortFunc(unique, func(a, b int) int {
 		return freqs[a] - freqs[b]

@@ -46,3 +46,7 @@ func IntList(input string) []int {
 
 	return list
 }
+
+func Chars(input string) []string {
+	return strings.Split(input, "")
+}
