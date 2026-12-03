@@ -9,7 +9,7 @@ import (
 
 func Day(day int) string {
 
-	file, err := os.ReadFile(fmt.Sprintf("./data/%02d.txt", day))
+	file, err := os.ReadFile(fmt.Sprintf("d%02d.txt", day))
 	if err != nil {
 		panic(err)
 	}
