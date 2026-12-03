@@ -7,25 +7,13 @@ import (
 	"strings"
 )
 
-type Data struct {
-	Example string
-	Input   string
-}
+func Day(day int) string {
 
-func Day(day int) Data {
-	var data Data
-
-	file, err := os.ReadFile(fmt.Sprintf("./data/%02d.input.txt", day))
-	if err == nil {
-		data.Input = strings.TrimSpace(string(file))
+	file, err := os.ReadFile(fmt.Sprintf("./data/%02d.txt", day))
+	if err != nil {
+		panic(err)
 	}
-
-	file, err = os.ReadFile(fmt.Sprintf("./data/%02d.example.txt", day))
-	if err == nil {
-		data.Example = strings.TrimSpace(string(file))
-	}
-
-	return data
+	return strings.TrimSpace(string(file))
 }
 
 func IntList(input string) []int {
@@ -49,4 +37,13 @@ func IntList(input string) []int {
 
 func Chars(input string) []string {
 	return strings.Split(input, "")
+}
+
+func CharGrid(input string) [][]string {
+	lines := strings.Split(input, "\n")
+	grid := make([][]string, len(lines))
+	for i, line := range lines {
+		grid[i] = strings.Split(line, "")
+	}
+	return grid
 }

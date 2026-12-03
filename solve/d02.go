@@ -1,8 +1,9 @@
-package d02
+package solve
 
 import (
 	"AOC26/input"
 	"AOC26/sliceutil"
+	"strconv"
 	"strings"
 )
 
@@ -57,7 +58,7 @@ var dist = map[string]map[string]int{
 	},
 }
 
-func Part1(in string) int {
+func D02P1(in string) string {
 	chars := input.Chars(strings.TrimSpace(in))
 	curr := "r"
 	travelled := 0
@@ -66,7 +67,7 @@ func Part1(in string) int {
 		travelled += d
 		curr = char
 	}
-	return travelled
+	return strconv.Itoa(travelled)
 }
 
 var order = map[string][]string{
@@ -78,7 +79,7 @@ var order = map[string][]string{
 	"o": {"o", "r", "v", "b", "g", "y"},
 }
 
-func Part2(in string) int {
+func D02P2(in string) string {
 	chars := input.Chars(strings.TrimSpace(in))
 	freqs := sliceutil.FrequenciesString(chars)
 
@@ -95,5 +96,5 @@ func Part2(in string) int {
 		}
 	}
 
-	return steps
+	return strconv.Itoa(steps)
 }

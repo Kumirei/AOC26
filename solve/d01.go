@@ -1,12 +1,13 @@
-package d01
+package solve
 
 import (
 	"AOC26/input"
 	"AOC26/sliceutil"
 	"slices"
+	"strconv"
 )
 
-func Part1(in string) int {
+func D01P1(in string) string {
 	list := input.IntList(in)
 	freqs := sliceutil.FrequenciesInt(list)
 	unique := sliceutil.Unique(list)
@@ -15,10 +16,10 @@ func Part1(in string) int {
 	})
 
 	top3 := unique[:3]
-	return sliceutil.Product(top3)
+	return strconv.Itoa(sliceutil.Product(top3))
 }
 
-func Part2(in string) int {
+func D01P2(in string) string {
 	list := input.IntList(in)
 	freqs := sliceutil.FrequenciesInt(list)
 	unique := sliceutil.Unique(list)
@@ -27,6 +28,6 @@ func Part2(in string) int {
 	})
 
 	top3 := unique[:3]
-	return sliceutil.Product(top3)
+	return strconv.Itoa(sliceutil.Product(top3))
 
 }
