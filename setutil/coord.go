@@ -1,4 +1,4 @@
-package set
+package setutil
 
 import (
 	"AOC26/types"

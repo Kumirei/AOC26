@@ -1,20 +1,9 @@
-package input
+package stringutil
 
 import (
-	"fmt"
-	"os"
 	"strconv"
 	"strings"
 )
-
-func Day(day int) string {
-
-	file, err := os.ReadFile(fmt.Sprintf("d%02d.txt", day))
-	if err != nil {
-		panic(err)
-	}
-	return strings.TrimSpace(string(file))
-}
 
 func IntList(input string) []int {
 	var list []int

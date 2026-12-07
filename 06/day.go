@@ -1,20 +1,54 @@
-package solve
+package _06
 
 import (
-	"AOC26/set"
+	"AOC26/osutil"
+	"AOC26/setutil"
 	"AOC26/types"
 	"math"
 	"strconv"
 	"strings"
 )
 
-func D06P1(in string) string {
-	grid := d06Parse(in)
+const day = 6
 
-	intersection := d06FloodFill(grid.corners[0], grid.size-1, grid.links)
+type Day struct{}
+
+func (d *Day) Day() int {
+	return day
+}
+
+func (d *Day) TestCases(part int) []types.TestCase {
+	in := osutil.UnsafeReadFile("input.txt")
+	if part == 1 {
+		return []types.TestCase{
+			{"6", "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3\n"},
+			{"625", in},
+		}
+	} else if part == 2 {
+		return []types.TestCase{
+			{"12,22", "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3\n"},
+			{"43,47", in},
+		}
+	}
+	return []types.TestCase{}
+}
+
+func (d *Day) Solve(part int, in string) string {
+	if part == 1 {
+		return d.part1(in)
+	} else if part == 2 {
+		return d.part2(in)
+	}
+	return ""
+}
+
+func (d *Day) part1(in string) string {
+	grid := parse(in)
+
+	intersection := floodFill(grid.corners[0], grid.size-1, grid.links)
 	for _, c := range grid.corners[1:] {
-		visited := d06FloodFill(c, grid.size-1, grid.links)
-		intersection = set.IntersectionInt(intersection, visited)
+		visited := floodFill(c, grid.size-1, grid.links)
+		intersection = setutil.IntersectionInt(intersection, visited)
 	}
 
 	var middle int
@@ -26,8 +60,8 @@ func D06P1(in string) string {
 	return strconv.Itoa(middle)
 }
 
-func D06P2(in string) string {
-	grid := d06Parse(in)
+func (d *Day) part2(in string) string {
+	grid := parse(in)
 
 	coords := map[int]types.Coord{
 		1: {47, 30},
@@ -44,10 +78,10 @@ func D06P2(in string) string {
 		target = 7
 	}
 
-	coordSet := set.IntersectionCoord(
-		d06ReachableCoords(coords[1], d06Distance(1, target, grid.links)),
-		d06ReachableCoords(coords[2], d06Distance(2, target, grid.links)),
-		d06ReachableCoords(coords[3], d06Distance(3, target, grid.links)),
+	coordSet := setutil.IntersectionCoord(
+		reachableCoords(coords[1], distance(1, target, grid.links)),
+		reachableCoords(coords[2], distance(2, target, grid.links)),
+		reachableCoords(coords[3], distance(3, target, grid.links)),
 	)
 
 	if grid.size == 3 {
@@ -63,7 +97,7 @@ func D06P2(in string) string {
 	return "one of the other ones"
 }
 
-func d06ReachableCoords(start types.Coord, steps int) map[types.Coord]struct{} {
+func reachableCoords(start types.Coord, steps int) map[types.Coord]struct{} {
 	reachable := make(map[types.Coord]struct{})
 	for dx := -steps; dx <= steps; dx++ {
 		diff := steps - dx
@@ -77,7 +111,7 @@ func d06ReachableCoords(start types.Coord, steps int) map[types.Coord]struct{} {
 	return reachable
 }
 
-func d06Distance(start int, end int, links map[int][]int) int {
+func distance(start int, end int, links map[int][]int) int {
 	visited := make(map[int]struct{})
 
 	queue := []int{start}
@@ -105,7 +139,7 @@ func d06Distance(start int, end int, links map[int][]int) int {
 	}
 }
 
-func d06FloodFill(start int, steps int, links map[int][]int) map[int]struct{} {
+func floodFill(start int, steps int, links map[int][]int) map[int]struct{} {
 	visited := make(map[int]struct{})
 
 	queue := []int{start}
@@ -131,17 +165,17 @@ func d06FloodFill(start int, steps int, links map[int][]int) map[int]struct{} {
 	return visited
 }
 
-type d06Input struct {
+type grid struct {
 	size    int
 	corners []int
 	links   map[int][]int
 }
 
-func d06Parse(in string) d06Input {
-	var ret d06Input
+func parse(in string) grid {
+	var ret grid
 	ret.links = make(map[int][]int)
 
-	lines := strings.Split(strings.TrimSpace(in), "\n")
+	lines := strings.Split(in, "\n")
 	for _, line := range lines {
 		parts := strings.Split(line, "-")
 		from, _ := strconv.Atoi(parts[0])

@@ -1,4 +1,4 @@
-package set
+package setutil
 
 func IntersectionInt(a, b map[int]struct{}) map[int]struct{} {
 	result := make(map[int]struct{})
