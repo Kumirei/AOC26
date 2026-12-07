@@ -5,6 +5,6 @@ import (
 	"testing"
 )
 
-func TestDay7(t *testing.T) {
+func TestDay(t *testing.T) {
 	test.RunTests(t, &Day{})
 }
