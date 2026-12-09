@@ -7,3 +7,12 @@ func FrequenciesString(s []string) map[string]int {
 	}
 	return m
 }
+
+func Clone2DString(src [][]string) [][]string {
+	dst := make([][]string, len(src))
+	for i, row := range src {
+		dst[i] = make([]string, len(row))
+		copy(dst[i], row)
+	}
+	return dst
+}
