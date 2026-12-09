@@ -24,7 +24,7 @@ func (d *Day) TestCases(part int) []types.TestCase {
 		}
 	} else if part == 2 {
 		return []types.TestCase{
-			{"", in},
+			{"11999,14259", in},
 		}
 	}
 	return []types.TestCase{}
@@ -40,19 +40,75 @@ func (d *Day) Solve(part int, in string) string {
 }
 
 func (d *Day) part1(in string) string {
-	instructions := parse(in)
+	instructions := make(map[string]instruction)
+	for _, ins := range parse(in) {
+		instructions[ins.loc] = ins
+	}
 	res := solveDFS("SHOVEL", instructions)
 
 	return res.String()
 }
 
 func (d *Day) part2(in string) string {
-	// I don't really feel like doing this one
+	instructions := parse(in)
+
+	// One linear equation per instruction: sum(coef[loc] * loc) = (x, y)
+	type row struct {
+		coef map[string]float64
+		x, y float64
+	}
+
+	var rows []row
+	for _, ins := range instructions {
+		r := row{coef: map[string]float64{}}
+		switch ins.op {
+		case "at": // loc = coord
+			r.coef[ins.loc] = 1
+			r.x, r.y = float64(ins.coord.X), float64(ins.coord.Y)
+		case "from": // loc - source = diff
+			r.coef[ins.loc], r.coef[ins.source] = 1, -1
+			r.x, r.y = float64(ins.diff.X), float64(ins.diff.Y)
+		case "between": // 2*loc - source - target = 0
+			r.coef[ins.loc], r.coef[ins.source], r.coef[ins.target] = 2, -1, -1
+		default:
+			continue
+		}
+		rows = append(rows, r)
+	}
+
+	// Gauss-Jordan elimination
+	for i, r1 := range rows {
+		var p string
+		for k, v := range r1.coef {
+			if v != 0 {
+				p = k
+				break
+			}
+		}
+		if p == "" {
+			continue
+		}
+		for j, r2 := range rows {
+			if c := r2.coef[p] / r1.coef[p]; j != i && c != 0 {
+				for k, v := range r1.coef {
+					r2.coef[k] -= v * c
+				}
+				rows[j].x -= r1.x * c
+				rows[j].y -= r1.y * c
+			}
+		}
+	}
+
+	for _, r := range rows {
+		if v := r.coef["X"]; v != 0 {
+			return fmt.Sprintf("%.0f,%.0f", r.x/v, r.y/v)
+		}
+	}
+
 	return ""
 }
 
 func solveDFS(loc string, instructions map[string]instruction) types.Coord {
-	fmt.Println("SOLVE", loc, instructions[loc])
 	switch instructions[loc].op {
 	case "at":
 		return instructions[loc].coord
@@ -77,10 +133,10 @@ type instruction struct {
 	diff   types.Coord
 }
 
-func parse(in string) map[string]instruction {
-	lines := strings.Split(in, "\n")
+func parse(in string) []instruction {
+	lines := strings.Split(strings.TrimSpace(in), "\n")
 
-	instr := make(map[string]instruction)
+	var instr []instruction
 
 	for _, line := range lines {
 		parts := strings.Split(line, " ")
@@ -97,7 +153,7 @@ func parse(in string) map[string]instruction {
 			i.source = parts[3]
 			i.target = parts[5]
 		}
-		instr[i.loc] = i
+		instr = append(instr, i)
 	}
 
 	return instr
